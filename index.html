@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>업체별 단가 계산기</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    select, input { margin: 5px; padding: 5px; }
+    button { margin: 10px; padding: 5px; background-color: bisque; border-radius: 10%; font-weight: 500 ;}
+    #result { margin-top: 20px; font-weight: bold; }
+    h3 {border: 3px solid red;
+        background-color: pink;
+        width: 700px;
+        text-align: center;
+        }
+  </style>
+</head>
+<body>
+  <h1>업체별 단가 계산기</h1>
+
+  <h3>※ A4 사이즈 기준의 단가표이며, 이외의 A3 이상의 사이즈는 A4x2으로 정한다<br>
+(A3 = A4x2, 국4절 = A4x2, 국8절 = A4)</h3>
+
+  <label>거래처 선택:
+    <select id="company"></select>
+  </label>
+  <br>
+
+  <label>종이 선택:
+    <select id="paper"></select>
+  </label>
+  <br>
+
+  <label>출력 형태:
+    <select id="printType">
+      <option value="컬러">컬러</option>
+      <option value="SP">SP</option>
+      <option value="흑백">흑백</option>
+    </select>
+  </label>
+  <br>
+
+  <label>페이지 수:
+    <input type="number" id="pages" value="1" min="1">
+  </label>
+  <br>
+
+  <label>제본 방식:
+    <select id="binding"></select>
+  </label>
+  <br>
+
+  <button onclick="calculate()">계산하기</button>
+
+    <h3>※ 제본 비용에는 표지 가격 및 
+코팅 비용이 포함되어있음</h3>
+
+  <div id="result"></div>
+
+  <!-- price 데이터 먼저 불러오기 -->
+  <script src="prices.js"></script>
+  <!-- 계산 로직 -->
+  <script src="script.js"></script>
+</body>
+</html>
